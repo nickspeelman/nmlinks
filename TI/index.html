@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1221">
+  <meta name="description" content="An unofficial guide to five Twilight Imperium Fourth Edition factions: lore, playstyle, and winning plans.">
+  <title>Five Great Powers | Twilight Imperium Faction Guide</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090f1b;--panel:#101b2d;--panel2:#142035;--ink:#edf0f4;--muted:#b3c1d1;--line:#364457;--gold:#e7c788;--max:1150px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1px 1px at 9% 15%,#b4cff0 70%,transparent),radial-gradient(1px 1px at 79% 28%,#c0d7ec 70%,transparent),radial-gradient(2px 2px at 24% 72%,#b4cff0 50%,transparent),radial-gradient(1px 1px at 56% 53%,#eff6ff 70%,transparent),radial-gradient(1px 1px at 92% 78%,#b4cff0 70%,transparent),radial-gradient(ellipse at 50% -15%,#2d4361 0,transparent 60%);background-size:340px 280px,480px 390px,530px 460px,660px 500px,410px 430px,auto;opacity:.35}
+    a{color:#e8d09b;text-underline-offset:.18em}a:hover{color:#fff3c7}button{font:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f1ca73;outline-offset:4px}
+    .shell{max-width:var(--max);padding:0 24px;margin:auto}
+    .masthead{padding:70px 0 43px;text-align:center;background:linear-gradient(180deg,#17283b 0,#0d192b 63%,transparent 100%);border-bottom:1px solid #253447}
+    .eyebrow{margin:0 0 11px;text-transform:uppercase;font-size:.72rem;font-weight:750;letter-spacing:.26em;color:var(--gold)}
+    h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.16}h1{margin:0 auto 14px;max-width:900px;font-size:clamp(2.7rem,7vw,5.15rem);letter-spacing:.01em;text-transform:uppercase}h1 span{display:block;font-size:.34em;letter-spacing:.29em;color:var(--gold);margin:10px 0 0}
+    .lead{max-width:705px;margin:0 auto;color:#cbd7e4;font-size:1.09rem}
+    .toplinks{margin-top:25px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+    .pill,.read-button,.open-pdf,.close-dialog{border:1px solid #665e4b;border-radius:5px;padding:9px 14px;background:#1b2635;color:#f2d9a1;text-decoration:none;cursor:pointer;font-weight:650;font-size:.88rem;display:inline-flex;align-items:center;gap:8px}
+    .pill:hover,.read-button:hover,.open-pdf:hover,.close-dialog:hover{background:#293a4f;color:#fff}
+    .pill.secondary{color:#d3deea;border-color:#42536a}
+    .disclaimer{font-size:.83rem;color:#9fb0c2;max-width:750px;margin:18px auto 0}
+    .sticky{position:sticky;top:0;z-index:10;background:#0a1421f2;border-bottom:1px solid #3a485b;backdrop-filter:blur(16px)}
+    .sticky nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:13px 0}
+    .sticky a{font-size:.82rem;font-weight:750;white-space:nowrap;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;color:#c8d7e3;padding:7px 13px;border:1px solid transparent;border-radius:3px}
+    .sticky a:hover,.sticky a:focus-visible{border-color:#718096;color:white;background:#1b2b40}
+    .intro{padding:42px 0 36px}.intro h2{margin:0 0 8px;font-size:2.04rem;color:#f4e5c2}.intro p{max-width:820px;margin:0 0 12px;color:#c4d0db}
+    .comparison{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px 0 0}.compare-item{border-top:3px solid var(--accent);padding:15px 13px;background:#152034;border-radius:3px;min-height:110px}.compare-item strong{display:block;font-size:.88rem;color:white}.compare-item span{display:block;font-size:.81rem;color:#b9c8d7;margin-top:4px}
+    .faction{--accent:#bf7581;--rgb:191,117,129;position:relative;margin:0 0 40px;overflow:hidden;background:linear-gradient(120deg,rgba(var(--rgb),.06),transparent 34%),#101b2d;border:1px solid #405064;border-top:3px solid var(--accent);border-radius:6px;box-shadow:0 12px 40px #0004}
+    .letnev{--accent:#db8d88;--rgb:219,141,136}.xxcha{--accent:#8dbf9e;--rgb:141,191,158}.hacan{--accent:#e2bd75;--rgb:226,189,117}.sol{--accent:#8eb8e8;--rgb:142,184,232}.jolnar{--accent:#ab9cdd;--rgb:171,156,221}
+    .faction-header{display:flex;gap:26px;align-items:center;padding:33px 38px;border-bottom:1px solid #35475c;background:radial-gradient(circle at 95% 12%,rgba(var(--rgb),.16),transparent 34%),linear-gradient(110deg,#16273c,#0e1727)}
+    .emblem{width:105px;height:105px;flex:0 0 105px;display:grid;place-items:center;border:2px solid var(--accent);color:var(--accent);border-radius:50%;font:normal 3.5rem Georgia,serif;position:relative;background:radial-gradient(circle,#1c3046 0,#0b1422 72%)}
+    .emblem::before,.emblem::after{content:"";position:absolute;inset:9px;border:1px solid rgba(var(--rgb),.4);transform:rotate(45deg)}.emblem::after{transform:rotate(0deg);border-radius:50%;inset:5px}
+    .faction-title{margin:0;font-size:clamp(2rem,4.5vw,3.15rem);color:#fff}.faction-subtitle{color:var(--accent);font-size:.76rem;text-transform:uppercase;font-weight:800;letter-spacing:.18em;margin:0 0 5px}.tagline{font:italic 1.09rem Georgia,serif;color:#d5dde8;margin:9px 0 0}
+    .faction-content{padding:28px 36px 32px;display:grid;grid-template-columns:1fr 1.05fr;gap:38px}.column h3{font-size:1.62rem;margin:0 0 10px;color:#f5e7c7}.column p{margin:0 0 13px;color:#d0dbe5}.column p:last-child{margin-bottom:0}
+    .kicker{display:block;color:var(--accent);font-size:.7rem;letter-spacing:.18em;font-weight:850;text-transform:uppercase;margin:0 0 5px}.how{border-left:1px solid #425065;padding-left:38px}
+    .facts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:22px 0;padding:16px;background:#0c1625;border:1px solid #344258;border-radius:4px}.facts div{font-size:.87rem}.facts dt{color:#92a8bf;font-size:.69rem;text-transform:uppercase;letter-spacing:.09em;font-weight:800}.facts dd{margin:1px 0 0;color:#f1e7d4}
+    .strategy-box{background:#19283b;border:1px solid #405369;border-radius:4px;padding:18px 20px;margin:18px 0}.strategy-box h4{font-family:system-ui,sans-serif;font-size:.78rem;letter-spacing:.15em;color:var(--accent);font-weight:850;text-transform:uppercase;margin:0 0 8px}.strategy-box ol{margin:0;padding-left:20px}.strategy-box li{padding:0 0 8px 3px;font-size:.91rem;color:#d8e2ec}.strategy-box li:last-child{padding-bottom:0}
+    .alert{margin:15px 0;padding:13px 16px;background:#101c2b;border-left:3px solid #e8bc80;font-size:.88rem;color:#d5dee8}.alert strong{color:#f2d49a}.short{color:#b8cadd!important;font-size:.94rem}
+    .faction-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;background:#0b1524;padding:17px 36px;border-top:1px solid #344359}.source-links{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem}.source-links a{color:#aabfd5}.source-links a:hover{color:#fff}.faction-footer .read-button{border-color:var(--accent);color:#f8e4bd}
+    .endnote{background:#121e30;border:1px solid #3a4c61;padding:26px 30px;margin:15px 0 70px;border-radius:5px}.endnote h2{font-size:1.6rem;margin:0 0 8px;color:#f7e6c2}.endnote p{color:#bfccdb;margin:0 0 10px}.endnote p:last-child{margin-bottom:0}
+    footer{border-top:1px solid #364459;text-align:center;font-size:.82rem;color:#93a7bb;padding:28px 0 40px}
+    dialog{max-width:min(1050px,96vw);width:100%;height:min(860px,94vh);padding:0;background:#0d1827;color:#e6edf6;border:1px solid #8c7b59;border-radius:7px;box-shadow:0 0 85px #000a}dialog::backdrop{background:#050a10df}.dialog-header{padding:12px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #3b4b5e}.dialog-header strong{font-size:.92rem}.dialog-header .actions{display:flex;align-items:center;gap:10px}.dialog-header a{font-size:.82rem}iframe{width:100%;height:calc(100% - 64px);border:0;background:#fff}.reader-note{display:none}
+    @media(max-width:840px){.comparison{grid-template-columns:repeat(2,1fr)}.compare-item:last-child{grid-column:1/-1}.faction-content{grid-template-columns:1fr;gap:25px}.how{border-left:0;border-top:1px solid #405168;padding:24px 0 0}.faction-header{padding:29px 24px}.faction-content{padding:25px 24px}.faction-footer{padding:19px 24px}}
+    @media(max-width:530px){.shell{padding:0 15px}.masthead{padding:52px 0 32px}.lead{font-size:.98rem}.comparison{grid-template-columns:1fr 1fr}.faction-header{gap:17px}.emblem{width:72px;height:72px;flex-basis:72px;font-size:2.4rem}.faction-title{font-size:1.9rem}.tagline{font-size:.92rem}.facts{gap:14px 7px}.dialog-header{flex-wrap:wrap}iframe{height:calc(100% - 100px)}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{body{background:#fff;color:#111}body::before,.sticky,.toplinks,.faction-footer .read-button,dialog{display:none!important}.masthead,.faction,.endnote{background:#fff!important;color:#111;box-shadow:none}.faction{break-inside:avoid}.column p,.strategy-box li,.endnote p{color:#222}.faction-content{display:block}.how{border:0;padding:15px 0 0}.faction-header{background:#fff}.faction-title{color:#111}}
+  </style>
+</head>
+<body id="top">
+  <header class="masthead">
+    <div class="shell">
+      <p class="eyebrow">An unofficial Twilight Imperium Fourth Edition companion</p>
+      <h1>Five Great Powers <span>A guide to the Imperium</span></h1>
+      <p class="lead">Meet five contenders for the imperial throne. Explore their histories, discover how they feel at the table, and see the sorts of plans that actually score victory points.</p>
+      <div class="toplinks">
+        <a class="pill" href="#factions">Explore the factions ↓</a>
+        <a class="pill secondary" href="https://images-cdn.fantasyflightgames.com/filer_public/b6/d9/b6d969a2-21c2-4b1e-8d6f-ac6fec456b88/guide_to_the_imperium_10_web.pdf" target="_blank" rel="noopener noreferrer">Read the complete official lore guide ↗</a>
+      </div>
+      <p class="disclaimer">Original summaries and playstyle commentary below. The complete, unabridged lore remains in Fantasy Flight Games’ linked PDF, available through each faction’s “Read original dossier” control.</p>
+    </div>
+  </header>
+  <div class="sticky"><nav class="shell" aria-label="Jump to a faction">
+    <a href="#letnev">Letnev</a><a href="#xxcha">Xxcha</a><a href="#hacan">Hacan</a><a href="#sol">Sol</a><a href="#jolnar">Jol-Nar</a>
+  </nav></div>
+  <main class="shell" id="factions">
+    <section class="intro" aria-labelledby="intro-heading">
+      <p class="eyebrow">Choose your path to the throne</p>
+      <h2 id="intro-heading">Five civilizations. Five ways to win.</h2>
+      <p>Twilight Imperium is won by <strong>scoring objectives</strong>, not by conquering the most planets or destroying the most ships. Each faction has a particular advantage for turning a diplomatic, economic, military, or technological position into points. The trick is knowing when to lean into that advantage—and when to ignore it.</p>
+      <div class="comparison" aria-label="Faction playstyle at a glance">
+        <a href="#letnev" class="compare-item" style="--accent:#db8d88;text-decoration:none"><strong>LETNEV</strong><span>Make military power count.</span></a>
+        <a href="#xxcha" class="compare-item" style="--accent:#8dbf9e;text-decoration:none"><strong>XXCHA</strong><span>Fortify, negotiate, influence.</span></a>
+        <a href="#hacan" class="compare-item" style="--accent:#e2bd75;text-decoration:none"><strong>HACAN</strong><span>Trade your way to flexibility.</span></a>
+        <a href="#sol" class="compare-item" style="--accent:#8eb8e8;text-decoration:none"><strong>SOL</strong><span>Expand and hold key ground.</span></a>
+        <a href="#jolnar" class="compare-item" style="--accent:#ab9cdd;text-decoration:none"><strong>JOL-NAR</strong><span>Turn research into options.</span></a>
+      </div>
+    </section>
+
+    <article class="faction letnev" id="letnev" aria-labelledby="letnev-title">
+      <header class="faction-header"><div class="emblem" aria-hidden="true">✦</div><div><p class="faction-subtitle">War fleets · industrial might</p><h2 class="faction-title" id="letnev-title">The Barony of Letnev</h2><p class="tagline">A threatening fleet is sometimes worth more than a victorious battle.</p></div></header>
+      <div class="faction-content">
+        <section class="column"><span class="kicker">The lore</span><h3>From darkness, dominion</h3>
+          <p>Arc Prime is a cold, starless world whose great cities lie beneath the surface. The Letnev survive through subterranean industry and the oxygen-producing plant called Ao. Their powerful factories and formidable navy contrast sharply with a persistent shortage of basic provisions.</p>
+          <p>The Lazax Empire used that dependence to keep the Barony in check. The Letnev resented imperial rule, rebelled repeatedly, and eventually blockaded the Quann wormhole. Sol’s assault on that blockade helped ignite the Twilight Wars. Now an uncompromising Baron intends to secure the throne once denied to his people.</p>
+          <dl class="facts"><div><dt>Home system</dt><dd>Arc Prime &amp; Wren Terra</dd></div><div><dt>Government</dt><dd>Barony</dd></div><div><dt>Leader</dt><dd>Daz Emmiciel Werqan III</dd></div><div><dt>Core character</dt><dd>Militaristic, disdainful</dd></div></dl>
+          <p class="short">The Letnev do not merely like war; they see military superiority as a guarantee of independence.</p>
+        </section>
+        <section class="column how"><span class="kicker">How they play</span><h3>The iron fist</h3>
+          <p>Letnev have a rich, resource-heavy home system, extra effective fleet capacity through <strong>Armada</strong>, and strong tools for winning space battles. Their fleets can be impressively hard to remove, especially with <strong>Non-Euclidean Shielding</strong>.</p>
+          <div class="strategy-box"><h4>Common winning plan</h4><ol><li><strong>Expand and build early.</strong> Use the home system’s production power to support a credible navy, carriers, and enough infantry to take and keep planets.</li><li><strong>Hold valuable positions.</strong> Use big ships to deter attacks, protect objective-critical systems, and bargain for peaceful borders.</li><li><strong>Translate force into points.</strong> Prioritize public and secret objectives; pick battles only when they secure something worth scoring.</li></ol></div>
+          <p class="alert"><strong>Watch out:</strong> A giant fleet doesn't automatically win. Limited influence, poor mobility, and too few ground forces can leave Letnev looking unbeatable in space but behind on points.</p>
+          <p class="short"><strong>Table vibe:</strong> A heavily armed empire that would prefer you to recognize its power without testing it.</p>
+        </section>
+      </div>
+      <footer class="faction-footer"><button class="read-button" type="button" data-pdf-page="8" data-pdf-name="The Barony of Letnev">Read original dossier · pp. 8–9 ↗</button><div class="source-links"><a href="https://wiki.ti4hub.com/en/factions/the-barony-of-letnev" target="_blank" rel="noopener noreferrer">Abilities &amp; strategy</a><a href="https://ti4-galactic-command.shogeveen11.chatgpt.site/faction-guides/letnev" target="_blank" rel="noopener noreferrer">Additional play notes</a><a href="#top">↑ Top</a></div></footer>
+    </article>
+
+    <article class="faction xxcha" id="xxcha" aria-labelledby="xxcha-title">
+      <header class="faction-header"><div class="emblem" aria-hidden="true">◈</div><div><p class="faction-subtitle">Diplomacy · defense · council politics</p><h2 class="faction-title" id="xxcha-title">The Xxcha Kingdom</h2><p class="tagline">Peaceful does not mean undefended.</p></div></header>
+      <div class="faction-content">
+        <section class="column"><span class="kicker">The lore</span><h3>The price of peace</h3>
+          <p>Among the oldest spacefaring civilizations, the Xxcha valued deliberation and diplomacy long before the galaxy fractured. Their peaceful twin worlds, Archon Ren and Archon Tau, once reflected that philosophy.</p>
+          <p>During the Twilight Wars, Letnev invaders seized Archon Tau. The Xxcha reluctantly armed themselves, and Sol eventually helped drive out the occupation—but the fighting devastated Tau’s environment. The neighboring world remains a visible reminder of the cost of trusting forceful neighbors. The Xxcha still seek peace, now protected by weapons powerful enough to make aggressors reconsider.</p>
+          <dl class="facts"><div><dt>Home system</dt><dd>Archon Ren &amp; Archon Tau</dd></div><div><dt>Government</dt><dd>Monarchy</dd></div><div><dt>Leader</dt><dd>King Ccryssus</dd></div><div><dt>Core character</dt><dd>Diplomatic, political</dd></div></dl>
+          <p class="short">Their political caution is a hard-earned response to historical disaster, not passivity.</p>
+        </section>
+        <section class="column how"><span class="kicker">How they play</span><h3>The velvet shield</h3>
+          <p>Xxcha favor a defensible territory, political leverage, and carefully chosen expansion. <strong>Peace Accords</strong> can acquire an undefended planet through Diplomacy; <strong>Quash</strong> can force a new agenda. Their flagship and space-cannon network can make nearby space uncomfortable for would-be invaders.</p>
+          <div class="strategy-box"><h4>Common winning plan</h4><ol><li><strong>Secure a practical slice.</strong> Expand enough to reach objectives, pick up influence-rich planets, and resist being penned into a tiny corner.</li><li><strong>Build a deterrent.</strong> Use protective positioning and space-cannon threats to make your border costly to breach; offer stability in exchange for cooperation.</li><li><strong>Make diplomacy work for you.</strong> Pursue achievable objectives, use agenda influence and deals to get what your fleet cannot, and avoid sinking your whole economy into defenses.</li></ol></div>
+          <p class="alert"><strong>Watch out:</strong> Xxcha can be slow. Their impressive defenses do little for distant control objectives unless you also invest in ships, mobility, and actual scoring capacity.</p>
+          <p class="short"><strong>Table vibe:</strong> An impeccably polite neighbor whose borders are covered by enormous guns.</p>
+          <p class="short"><strong>Rules note:</strong> Prophecy of Kings and various Codex cards change Xxcha's late-game options substantially. Use the hero and card text for the version your table has chosen.</p>
+        </section>
+      </div>
+      <footer class="faction-footer"><button class="read-button" type="button" data-pdf-page="10" data-pdf-name="The Xxcha Kingdom">Read original dossier · pp. 10–11 ↗</button><div class="source-links"><a href="https://wiki.ti4hub.com/en/factions/the-xxcha-kingdom" target="_blank" rel="noopener noreferrer">Abilities &amp; strategy</a><a href="https://images-cdn.fantasyflightgames.com/filer_public/35/e1/35e10f37-4b6d-4479-a117-4e2c571ddfa7/ti_codex_volume_3_vigil_v2_1-compressed.pdf" target="_blank" rel="noopener noreferrer">FFG Codex III</a><a href="#top">↑ Top</a></div></footer>
+    </article>
+
+    <article class="faction hacan" id="hacan" aria-labelledby="hacan-title">
+      <header class="faction-header"><div class="emblem" aria-hidden="true">◆</div><div><p class="faction-subtitle">Commerce · negotiation · adaptability</p><h2 class="faction-title" id="hacan-title">The Emirates of Hacan</h2><p class="tagline">Everyone needs something. Make yourself the one who can provide it.</p></div></header>
+      <div class="faction-content">
+        <section class="column"><span class="kicker">The lore</span><h3>Merchants of the Kenara suns</h3>
+          <p>Arretze, Kamdorn, and Hercant are hot desert worlds beneath the fierce light of Kenara. Their people travel with the seasons aboard vast mobile settlements, while bustling orbital ports form one of the galaxy’s great commercial crossroads.</p>
+          <p>The Hacan began as comparatively poor outsiders, then discovered how eagerly other civilizations would pay for the rare goods of their homeworlds. The resulting trading clans built immense wealth and a system of representative leadership under a Quieron. Their ambition is imperial leadership through networks, bargains, and economic strength—though their fleets can defend those interests when necessary.</p>
+          <dl class="facts"><div><dt>Home system</dt><dd>Arretze, Kamdorn &amp; Hercant</dd></div><div><dt>Government</dt><dd>United Emirates</dd></div><div><dt>Leader</dt><dd>The Quieron</dd></div><div><dt>Core character</dt><dd>Nomadic, mercantile</dd></div></dl>
+          <p class="short">For Hacan, money is more than a resource: it is a means of making distant interests align.</p>
+        </section>
+        <section class="column how"><span class="kicker">How they play</span><h3>The galaxy's dealmaker</h3>
+          <p>With <strong>six commodities</strong> and the ability to trade beyond neighboring factions, Hacan can make a thriving market out of the table. Their ideal strategy is not simply becoming rich; it is converting relationships and trade goods into whatever the revealed objectives demand.</p>
+          <div class="strategy-box"><h4>Common winning plan</h4><ol><li><strong>Get commerce moving.</strong> Seek Trade early when worthwhile, exchange commodities, and make straightforward deals that encourage people to trade with you again.</li><li><strong>Bank flexibility.</strong> Preserve trade goods for spend objectives, command tokens, urgent fleet purchases, and high-value bargaining opportunities.</li><li><strong>Buy the last mile.</strong> Use wealth and favors to solve difficult objectives quickly; stay friendly enough that the table does not organize to shut down your market.</li></ol></div>
+          <p class="alert"><strong>Watch out:</strong> Wealth without planets, plastic, or points is not victory. You still need a credible defense, and an unfriendly table can squeeze your trading opportunities.</p>
+          <p class="short"><strong>Table vibe:</strong> The smiling merchant who profits from everybody else’s deals—and occasionally arranges the outcome of a war without fighting it.</p>
+        </section>
+      </div>
+      <footer class="faction-footer"><button class="read-button" type="button" data-pdf-page="4" data-pdf-name="The Emirates of Hacan">Read original dossier · pp. 4–5 ↗</button><div class="source-links"><a href="https://wiki.ti4hub.com/en/factions/the-emirates-of-hacan" target="_blank" rel="noopener noreferrer">Abilities &amp; strategy</a><a href="https://ti4-galactic-command.shogeveen11.chatgpt.site/faction-guides/hacan" target="_blank" rel="noopener noreferrer">Additional play notes</a><a href="#top">↑ Top</a></div></footer>
+    </article>
+
+    <article class="faction sol" id="sol" aria-labelledby="sol-title">
+      <header class="faction-header"><div class="emblem" aria-hidden="true">◎</div><div><p class="faction-subtitle">Expansion · infantry · momentum</p><h2 class="faction-title" id="sol-title">The Federation of Sol</h2><p class="tagline">Get there first. Bring enough troops to stay.</p></div></header>
+      <div class="faction-content">
+        <section class="column"><span class="kicker">The lore</span><h3>Children of Jord</h3>
+          <p>Jord is the ancient cradle of humanity, but humans have scattered into every corner of the galaxy and live under many allegiances. The Federation itself is a politically organized power centered on Jord, overseen by an elected High Minister and multiple governing houses.</p>
+          <p>Though admitted late to the Lazax order, Sol became a defining force in its collapse. Its attack on a Letnev blockade helped set the Twilight Wars in motion. Now High Minister Juan Salvador Tao sees another great turning point approaching, and intends to lead a new wave of human expansion into the contested stars.</p>
+          <dl class="facts"><div><dt>Home system</dt><dd>Jord</dd></div><div><dt>Government</dt><dd>Federation</dd></div><div><dt>Leader</dt><dd>Juan Salvador Tao</dd></div><div><dt>Core character</dt><dd>Determined, expansionist</dd></div></dl>
+          <p class="short">Humanity’s reach is vast, but the Federation’s political ambition belongs specifically to the civilization of Jord.</p>
+        </section>
+        <section class="column how"><span class="kicker">How they play</span><h3>The occupying power</h3>
+          <p>Sol starts with useful transport capacity and infantry, receives extra command-token flexibility, and can reinforce a planet with <strong>Orbital Drop</strong>. Their strengths are taking ground early, retaining it, and adapting their actions to the objectives on the table.</p>
+          <div class="strategy-box"><h4>Common winning plan</h4><ol><li><strong>Expand efficiently.</strong> Use your early carriers and troops to claim productive, influence-rich, or objective-relevant planets.</li><li><strong>Secure a scoring position.</strong> Reinforce critical worlds, improve mobility when needed, and consider Mecatol Rex if it is genuinely attainable and defensible.</li><li><strong>Keep scoring steadily.</strong> Sol’s strongest games often come from a reliable sequence of public objectives, supplemented by an Imperial/Mecatol opportunity when the situation allows it.</li></ol></div>
+          <p class="alert"><strong>Watch out:</strong> Losing carriers can stall your opening. Infantry is excellent at holding territory, but it cannot stop a fleet in space. An obsession with Mecatol can be costly if the objectives point elsewhere.</p>
+          <p class="short"><strong>Table vibe:</strong> A disciplined, pragmatic expeditionary force that is difficult to push off a world once it has landed.</p>
+        </section>
+      </div>
+      <footer class="faction-footer"><button class="read-button" type="button" data-pdf-page="6" data-pdf-name="The Federation of Sol">Read original dossier · pp. 6–7 ↗</button><div class="source-links"><a href="https://wiki.ti4hub.com/en/factions/the-federation-of-sol" target="_blank" rel="noopener noreferrer">Abilities &amp; strategy</a><a href="https://ti4-galactic-command.shogeveen11.chatgpt.site/faction-guides/sol" target="_blank" rel="noopener noreferrer">Additional play notes</a><a href="#top">↑ Top</a></div></footer>
+    </article>
+
+    <article class="faction jolnar" id="jolnar" aria-labelledby="jolnar-title">
+      <header class="faction-header"><div class="emblem" aria-hidden="true">∞</div><div><p class="faction-subtitle">Research · leverage · technological dominance</p><h2 class="faction-title" id="jolnar-title">The Universities of Jol-Nar</h2><p class="tagline">Why fight fair when you can invent a better option?</p></div></header>
+      <div class="faction-content">
+        <section class="column"><span class="kicker">The lore</span><h3>The price of knowledge</h3>
+          <p>Beneath the oceans of Jol and Nar, the aquatic Hylar maintain an extraordinary scientific civilization. Their researchers supplied much of the technology on which the Lazax Imperium depended, and their laboratories remain influential across the galaxy.</p>
+          <p>When the Twilight Wars erupted, Jol-Nar technicians withdrew and their leaders launched their own campaigns. Failing systems helped push the galaxy toward its long Dark Years, while disease and war devastated the Hylar themselves. Today, the Headmaster and Circle of Regents seek to restore their influence—convinced that their intellectual achievements entitle them to guide the next empire.</p>
+          <dl class="facts"><div><dt>Home system</dt><dd>Jol &amp; Nar</dd></div><div><dt>Government</dt><dd>Circle of Regents</dd></div><div><dt>Leader</dt><dd>The Headmaster</dd></div><div><dt>Core character</dt><dd>Scientific, aloof</dd></div></dl>
+          <p class="short">Their extraordinary intellect sits beside hubris: their science helped build the old order and, indirectly, helped bring it down.</p>
+        </section>
+        <section class="column how"><span class="kicker">How they play</span><h3>Science as statecraft</h3>
+          <p>Jol-Nar begin with an extraordinary technology head start, research efficiently, and can sell <strong>Research Agreement</strong> to other players. Their <strong>Fragile</strong> ability makes ordinary combat less favorable, but research lets them adapt to the objectives and build strong specialist tools.</p>
+          <div class="strategy-box"><h4>Common winning plan</h4><ol><li><strong>Research toward the scoreboard.</strong> Pick technologies that satisfy objectives, improve mobility, or plug an immediate weakness—not simply whatever looks impressive.</li><li><strong>Make the table pay for expertise.</strong> Sell Research Agreement judiciously; use economic tech such as E-Res Siphons when it fits the board and your timing.</li><li><strong>Protect an efficient engine.</strong> Keep enough infantry, defense, and political goodwill to survive while you convert a technology lead into objective points.</li></ol></div>
+          <p class="alert"><strong>Watch out:</strong> Researching everything is not a win condition. You can be both the most advanced and the most vulnerable player if you neglect fleets, ground forces, and diplomacy.</p>
+          <p class="short"><strong>Table vibe:</strong> The smug university that can solve nearly any problem, provided nobody burns down the laboratory first.</p>
+        </section>
+      </div>
+      <footer class="faction-footer"><button class="read-button" type="button" data-pdf-page="12" data-pdf-name="The Universities of Jol-Nar">Read original dossier · pp. 12–13 ↗</button><div class="source-links"><a href="https://wiki.ti4hub.com/en/factions/the-universities-of-jol-nar" target="_blank" rel="noopener noreferrer">Abilities &amp; strategy</a><a href="https://www.reddit.com/r/twilightimperium/comments/154yj7u/advice_for_someone_new_on_how_to_play_the_jolnar/" target="_blank" rel="noopener noreferrer">Community tactics</a><a href="#top">↑ Top</a></div></footer>
+    </article>
+
+    <section class="endnote" aria-labelledby="notes-heading">
+      <p class="eyebrow">A note on sources and editions</p><h2 id="notes-heading">Lore is fixed. Strategy is situational.</h2>
+      <p>The lore synopses above are original summaries of the five faction dossiers in Fantasy Flight Games’ <em>Guide to the Imperium</em>. Each faction’s original two-page entry can be read through the link or embedded PDF reader; the full official guide also contains the larger history and stories of the setting. The lore itself is not reproduced verbatim on this page.</p>
+      <p>The playstyle material synthesizes fan reference guides, game rules, and community discussion. It emphasizes durable <strong>Twilight Imperium: Fourth Edition</strong> habits rather than promising a single optimal build. Expansion, Codex, and optional components can alter some powers and preferred tactics. Always prioritize the objectives revealed in your actual game.</p>
+      <p><a href="https://www.fantasyflightgames.com/en/products/twilight-imperium-fourth-edition/" target="_blank" rel="noopener noreferrer">Official Fourth Edition page</a> · <a href="https://www.tileague.com/wiki" target="_blank" rel="noopener noreferrer">TI League reference</a> · <a href="https://images-cdn.fantasyflightgames.com/filer_public/b6/d9/b6d969a2-21c2-4b1e-8d6f-ac6fec456b88/guide_to_the_imperium_10_web.pdf" target="_blank" rel="noopener noreferrer">Complete FFG lore guide (PDF)</a></p>
+    </section>
+  </main>
+  <footer><div class="shell">Unofficial fan-made companion · No affiliation with Fantasy Flight Games · Designed to work as a single local HTML file.</div></footer>
+
+  <dialog id="pdf-dialog" aria-labelledby="pdf-title">
+    <div class="dialog-header"><strong id="pdf-title">Official faction dossier</strong><div class="actions"><a id="external-pdf" href="https://images-cdn.fantasyflightgames.com/filer_public/b6/d9/b6d969a2-21c2-4b1e-8d6f-ac6fec456b88/guide_to_the_imperium_10_web.pdf" target="_blank" rel="noopener noreferrer">Open PDF in new tab ↗</a><button class="close-dialog" id="close-pdf" type="button" aria-label="Close the original dossier">Close ×</button></div></div>
+    <iframe id="pdf-frame" title="Fantasy Flight Games original Guide to the Imperium PDF" loading="lazy"></iframe>
+    <p class="reader-note">If the PDF doesn't display here, use the “Open PDF in new tab” link.</p>
+  </dialog>
+  <script>
+    (() => {
+      const source = 'https://images-cdn.fantasyflightgames.com/filer_public/b6/d9/b6d969a2-21c2-4b1e-8d6f-ac6fec456b88/guide_to_the_imperium_10_web.pdf';
+      const dialog = document.getElementById('pdf-dialog');
+      const frame = document.getElementById('pdf-frame');
+      const link = document.getElementById('external-pdf');
+      const title = document.getElementById('pdf-title');
+      for (const trigger of document.querySelectorAll('[data-pdf-page]')) {
+        trigger.addEventListener('click', () => {
+          const page = Number(trigger.dataset.pdfPage);
+          const url = source + '#page=' + page;
+          title.textContent = trigger.dataset.pdfName + ' · official lore · pages ' + page + '–' + (page+1);
+          link.href = url;
+          frame.src = url;
+          if (typeof dialog.showModal === 'function') dialog.showModal();
+          else window.open(url, '_blank', 'noopener');
+        });
+      }
+      document.getElementById('close-pdf').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+      dialog.addEventListener('close', () => frame.removeAttribute('src'));
+    })();
+  </script>
+</body>
+</html>
