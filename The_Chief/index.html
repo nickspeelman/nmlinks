@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Cat Museum | The Chief</title>
+<style>
+@font-face{font-family:"Courier Prime";src:url("chief-consultation-assets/CourierPrime-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("chief-consultation-assets/CourierPrime-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--ink:#f3d398;--dim:#c1a77a;--line:#80683f;--paper:#191811}
+*{box-sizing:border-box}
+body{margin:0;background:#11110e;color:var(--ink);font:17px/1.5 "Courier Prime","Courier New",monospace}
+main{max-width:740px;margin:auto;padding:16px 12px 30px}
+.terminal{border:2px solid var(--line);border-radius:6px;background:var(--paper);overflow:hidden}
+header{padding:16px 12px;border-bottom:1px solid var(--line);text-align:center}.museum-brand{display:flex;align-items:center;justify-content:center;gap:12px}.museum-brand img{width:48px;height:48px;image-rendering:pixelated;flex:none}.museum-brand div{text-align:left}
+h1,h2,p{margin:0}
+h1{font-size:clamp(20px,5vw,30px)}
+.sub,.status,footer{color:var(--dim);font-size:14px}
+.status{margin-top:8px}
+.body{padding:clamp(12px,4vw,24px)}
+.chief{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.portrait{width:clamp(105px,30vw,190px);flex:none;border:1px solid var(--line);padding:4px;background:#242217}
+.portrait img{display:block;width:100%;height:auto}
+h2{font-size:clamp(20px,5vw,27px)}
+.thread{border:1px solid var(--line);background:#100f0a;padding:12px;max-height:52vh;overflow:auto;overflow-wrap:anywhere}
+.entry{margin:0 0 14px;white-space:pre-wrap}
+.entry:last-child{margin-bottom:0}
+.speaker{font-weight:700;display:block;font-size:13px;letter-spacing:.04em;color:var(--dim)}
+.investigator{border-left:2px solid var(--line);padding-left:10px}
+.composer{display:grid;gap:8px;margin-top:14px}
+label{font-size:14px;color:var(--dim)}
+textarea{width:100%;resize:none;min-height:62px;font:inherit;color:var(--ink);background:#242015;border:1px solid var(--line);border-radius:4px;padding:10px}
+button{font:inherit;color:var(--ink);background:#272216;border:1px solid var(--line);border-radius:4px;padding:10px 14px;cursor:pointer;min-height:46px}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.quiet{background:transparent;font-size:13px;min-height:38px}
+footer{text-align:center;margin-top:14px;font-size:12px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<main>
+<section class="terminal">
+<header>
+<div class="museum-brand"><img src="chief-consultation-assets/museum-pixel.png" alt=""><div><h1>WORLD CAT MUSEUM</h1><p class="sub">Office of Special Investigations</p></div></div>
+<p class="status" id="status">SECURE TELETYPE • CONNECTED</p>
+</header>
+<div class="body">
+<div class="chief">
+<div class="portrait"><img src="chief-consultation-assets/chief-terminal.png" alt="The Chief in amber pixel art"></div>
+<div><h2>THE CHIEF</h2><p class="sub">Special consultations</p></div>
+</div>
+<div id="thread" class="thread" role="log" aria-label="Consultation history" aria-live="off" tabindex="0"></div>
+<p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+<form class="composer" id="composer">
+<label for="draft">Your message</label>
+<textarea id="draft" readonly rows="2" aria-label="Prepared message"></textarea>
+<button type="submit" id="send">[ Send ]</button>
+</form>
+<p id="complete" class="sub" hidden>Consultation complete. Review the thread above.</p>
+<div class="tools">
+<button class="quiet" id="skip" hidden>Show reply now</button>
+<button class="quiet" id="reset">Start a new consultation</button>
+</div>
+<p id="storageNote" class="sub" hidden>History will last until this page is closed or reloaded.</p>
+</div>
+</section>
+<footer>WCM • OSI • Confidential transmission</footer>
+</main>
+<script>
+const greeting="Investigator Speelman, this is the Chief. I've reviewed the Baloney file. Send me a message if you need assistance.";
+const exchanges=[
+["Chief, I'd like to request a hint.","The tipster's leads describe objects somewhere in the basement. Consider what each one might be pointing to."],
+["Could I have a field hint?","When you recognize an object, look carefully around it. The culprit may have tucked a photograph inside or behind it."],
+["I could use help organizing the evidence.","The leads sit behind the empty windows of your case file. Each lead lines up with the place for its photograph."],
+["The file is complete. What now?","Turn the card page over, Investigator. The backs have something to tell you."],
+["I'm having trouble reading the message.","Look at the backs of all nine cards together. The marks join across cards to form a message. Try viewing the whole page from a little farther away."]
+];
+const key="world-cat-museum-chief-chat-v1";
+const thread=document.getElementById("thread"),draft=document.getElementById("draft"),send=document.getElementById("send"),form=document.getElementById("composer"),skip=document.getElementById("skip"),reset=document.getElementById("reset"),announcement=document.getElementById("announcement"),statusLine=document.getElementById("status"),complete=document.getElementById("complete"),note=document.getElementById("storageNote");
+let step=0,timer=null,finishReply=null,canSave=true;
+try{
+ const saved=JSON.parse(localStorage.getItem(key)||"null");
+ if(saved&&Number.isInteger(saved.step)&&saved.step>=0&&saved.step<=exchanges.length)step=saved.step;
+}catch(e){canSave=false}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify({step}));canSave=true}
+ catch(e){canSave=false}
+ note.hidden=canSave;
+}
+function entry(speaker,text){
+ const block=document.createElement("div");block.className="entry"+(speaker==="INVESTIGATOR SPEELMAN"?" investigator":"");
+ const label=document.createElement("span");label.className="speaker";label.textContent=speaker;
+ const body=document.createElement("span");body.textContent=text;
+ block.append(label,body);thread.append(block);thread.scrollTop=thread.scrollHeight;return body;
+}
+function updateComposer(){
+ const done=step>=exchanges.length;
+ form.hidden=done;complete.hidden=!done;
+ draft.value=done?"":exchanges[step][0];send.disabled=false;
+ statusLine.textContent=done?"SECURE TELETYPE • TRANSMISSION COMPLETE":"SECURE TELETYPE • CONNECTED";
+}
+function renderHistory(){
+ thread.replaceChildren();entry("THE CHIEF",greeting);
+ for(let i=0;i<step;i++){entry("INVESTIGATOR SPEELMAN",exchanges[i][0]);entry("THE CHIEF",exchanges[i][1])}
+ updateComposer();note.hidden=canSave;
+}
+function stopTyping(){
+ if(timer!==null){clearInterval(timer);timer=null}
+ if(finishReply){const finish=finishReply;finishReply=null;finish()}
+}
+function typeReply(text){
+ const body=entry("THE CHIEF","");
+ const finish=()=>{
+  body.textContent=text;thread.scrollTop=thread.scrollHeight;
+  announcement.textContent="The Chief: "+text;skip.hidden=true;finishReply=null;updateComposer();
+ };
+ finishReply=finish;send.disabled=true;skip.hidden=false;
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){stopTyping();return}
+ let n=0;timer=setInterval(()=>{
+  body.textContent=text.slice(0,++n);thread.scrollTop=thread.scrollHeight;
+  if(n>=text.length)stopTyping();
+ },18);
+}
+form.addEventListener("submit",e=>{
+ e.preventDefault();if(finishReply||step>=exchanges.length)return;
+ const pair=exchanges[step];entry("INVESTIGATOR SPEELMAN",pair[0]);step++;save();
+ typeReply(pair[1]);
+});
+skip.addEventListener("click",stopTyping);
+reset.addEventListener("click",()=>{
+ if(!confirm("Start over and erase this consultation history on this browser?"))return;
+ if(timer!==null)clearInterval(timer);timer=null;finishReply=null;skip.hidden=true;
+ step=0;save();renderHistory();announcement.textContent="New consultation started.";
+});
+renderHistory();
+</script>
+</body>
+</html>
