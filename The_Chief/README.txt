@@ -1,5 +1,5 @@
 World Cat Museum consultation page
 
-Upload index.html and the chief-consultation-assets folder together to your web host. Point the business card QR code to the published page.
+Upload index.html and chief-consultation-assets together to your web host. The satellite sequence includes a simulated thumb reader. No biometric data is collected or transmitted.
 
-Chat progress is saved in localStorage in the visitor’s browser. Start a new consultation clears the saved thread. If browser storage is blocked, the chat still works until the page is closed or reloaded.
+The sequence plays once per tab session. Chat progress is saved in the visitor’s browser.
