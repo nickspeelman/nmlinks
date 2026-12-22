@@ -1,5 +1,5 @@
 World Cat Museum consultation page
 
-Upload index.html and chief-consultation-assets together to your web host. The satellite sequence includes a simulated thumb reader. No biometric data is collected or transmitted.
+Upload index.html and chief-consultation-assets together to your web host.
 
-The sequence plays once per tab session. Chat progress is saved in the visitor’s browser.
+Every page load requires the simulated satellite connection and thumb verification. The conversation is saved in localStorage in the same browser and restored after verification. No biometric data is collected.

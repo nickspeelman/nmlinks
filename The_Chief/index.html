@@ -98,7 +98,7 @@ footer{text-align:center;margin-top:14px;font-size:12px}
 <button class="quiet" id="skip" hidden>Show reply now</button>
 <button class="quiet" id="reset">Start a new consultation</button>
 </div>
-<p id="storageNote" class="sub" hidden>History will last until this page is closed or reloaded.</p>
+<p id="storageNote" class="sub" hidden>Browser storage is unavailable. This thread may be lost when you leave.</p>
 </div>
 </section>
 <footer>WCM • OSI • Confidential transmission</footer>
@@ -112,15 +112,12 @@ const exchanges=[
 ["The file is complete. What now?","Turn the card page over, Investigator. The backs have something to tell you."],
 ["I'm having trouble reading the message.","Look at the backs of all nine cards together. The marks join across cards to form a message. Try viewing the whole page from a little farther away."]
 ];
-const key="world-cat-museum-chief-chat-v1";
+const key="world-cat-museum-chief-chat-v2",legacyKey="world-cat-museum-chief-chat-v1";
 const uplink=document.getElementById("uplink"),uplinkProgress=document.getElementById("uplinkProgress"),uplinkStatus=document.getElementById("uplinkStatus"),consultation=document.getElementById("consultation"),uplinkTitle=document.getElementById("uplinkTitle"),reader=document.getElementById("reader"),thumbReader=document.getElementById("thumbReader"),readerLabel=document.getElementById("readerLabel"),assistedReader=document.getElementById("assistedReader");
-const uplinkKey="world-cat-museum-uplink-seen-v2";
 const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let showUplink=true,phase="search",holdFrame=null,holdSource=null,holdStart=0;
-try{showUplink=sessionStorage.getItem(uplinkKey)!=="yes"}catch(e){}
+let phase="search",holdFrame=null,holdSource=null,holdStart=0,uplinkRun=0;
 function closeUplink(){
  uplink.hidden=true;consultation.inert=false;
- try{sessionStorage.setItem(uplinkKey,"yes")}catch(e){}
  consultation.focus({preventScroll:true});
 }
 function showReader(){
@@ -136,8 +133,9 @@ function secureConnection(){
  uplinkStatus.textContent="Identity confirmed. Establishing encrypted channel...";
  uplinkProgress.setAttribute("aria-label","Connection progress");uplinkProgress.value=0;
  uplink.focus({preventScroll:true});
- const start=performance.now(),duration=reducedMotion?650:1500;
+ const start=performance.now(),duration=reducedMotion?650:4000,run=uplinkRun;
  function advance(now){
+  if(run!==uplinkRun)return;
   const percent=Math.min(100,Math.floor((now-start)/duration*100));
   uplinkProgress.value=reducedMotion?100:percent;
   if(percent>=100){uplinkStatus.textContent="Secure channel established.";closeUplink()}
@@ -184,12 +182,19 @@ thumbReader.addEventListener("blur",()=>{if(holdSource==="keyboard")cancelHold()
 assistedReader.addEventListener("click",()=>beginHold("assisted"));
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&holdSource!==null)cancelHold()});
 function startUplink(){
- if(!showUplink)return;
+ uplinkRun++;const run=uplinkRun;
+ if(holdFrame!==null)cancelAnimationFrame(holdFrame);
+ holdFrame=null;holdSource=null;phase="search";
+ reader.hidden=true;thumbReader.classList.remove("holding");readerLabel.textContent="[ Hold thumb on reader ]";
+ uplinkTitle.textContent="Establishing Secure Satellite Connection";
+ uplinkStatus.textContent="Searching for museum satellite...";
+ uplinkProgress.setAttribute("aria-label","Connection progress");
  uplink.hidden=false;consultation.inert=true;uplink.focus({preventScroll:true});
  uplinkProgress.value=0;
- const start=performance.now(),duration=reducedMotion?350:1300;
+ const start=performance.now(),duration=reducedMotion?350:4000;
  let aligned=false;
  function search(now){
+  if(run!==uplinkRun)return;
   const percent=Math.min(100,Math.floor((now-start)/duration*100));
   uplinkProgress.value=reducedMotion?0:percent;
   if(percent>=55&&!aligned){aligned=true;uplinkStatus.textContent="Satellite located. Aligning uplink..."}
@@ -197,14 +202,35 @@ function startUplink(){
  }
  requestAnimationFrame(search);
 }
+window.addEventListener("pageshow",e=>{if(e.persisted)startUplink()});
 const thread=document.getElementById("thread"),draft=document.getElementById("draft"),send=document.getElementById("send"),form=document.getElementById("composer"),skip=document.getElementById("skip"),reset=document.getElementById("reset"),announcement=document.getElementById("announcement"),statusLine=document.getElementById("status"),complete=document.getElementById("complete"),note=document.getElementById("storageNote");
 let step=0,timer=null,finishReply=null,canSave=true;
+let history=[{speaker:"THE CHIEF",text:greeting}];
+function historyForStep(count){
+ const result=[{speaker:"THE CHIEF",text:greeting}];
+ for(let i=0;i<count;i++){
+  result.push({speaker:"INVESTIGATOR SPEELMAN",text:exchanges[i][0]});
+  result.push({speaker:"THE CHIEF",text:exchanges[i][1]});
+ }
+ return result;
+}
 try{
  const saved=JSON.parse(localStorage.getItem(key)||"null");
- if(saved&&Number.isInteger(saved.step)&&saved.step>=0&&saved.step<=exchanges.length)step=saved.step;
+ if(saved&&saved.version===2&&Number.isInteger(saved.step)&&saved.step>=0&&saved.step<=exchanges.length
+    &&Array.isArray(saved.history)&&saved.history.length===1+2*saved.step
+    &&saved.history.every((m,i)=>m&&m.speaker===(i%2===1?"INVESTIGATOR SPEELMAN":"THE CHIEF")&&typeof m.text==="string")){
+  step=saved.step;history=saved.history;
+ }else{
+  const old=JSON.parse(localStorage.getItem(legacyKey)||"null");
+  if(old&&Number.isInteger(old.step)&&old.step>=0&&old.step<=exchanges.length){
+   step=old.step;history=historyForStep(step);
+   localStorage.setItem(key,JSON.stringify({version:2,step,history}));
+   localStorage.removeItem(legacyKey);
+  }
+ }
 }catch(e){canSave=false}
 function save(){
- try{localStorage.setItem(key,JSON.stringify({step}));canSave=true}
+ try{localStorage.setItem(key,JSON.stringify({version:2,step,history}));canSave=true}
  catch(e){canSave=false}
  note.hidden=canSave;
 }
@@ -221,8 +247,8 @@ function updateComposer(){
  statusLine.textContent=done?"SECURE TELETYPE • TRANSMISSION COMPLETE":"SECURE TELETYPE • CONNECTED";
 }
 function renderHistory(){
- thread.replaceChildren();entry("THE CHIEF",greeting);
- for(let i=0;i<step;i++){entry("INVESTIGATOR SPEELMAN",exchanges[i][0]);entry("THE CHIEF",exchanges[i][1])}
+ thread.replaceChildren();
+ for(const item of history)entry(item.speaker,item.text);
  updateComposer();note.hidden=canSave;
 }
 function stopTyping(){
@@ -244,14 +270,16 @@ function typeReply(text){
 }
 form.addEventListener("submit",e=>{
  e.preventDefault();if(finishReply||step>=exchanges.length)return;
- const pair=exchanges[step];entry("INVESTIGATOR SPEELMAN",pair[0]);step++;save();
+ const pair=exchanges[step];
+ history.push({speaker:"INVESTIGATOR SPEELMAN",text:pair[0]},{speaker:"THE CHIEF",text:pair[1]});
+ entry("INVESTIGATOR SPEELMAN",pair[0]);step++;save();
  typeReply(pair[1]);
 });
 skip.addEventListener("click",stopTyping);
 reset.addEventListener("click",()=>{
  if(!confirm("Start over and erase this consultation history on this browser?"))return;
  if(timer!==null)clearInterval(timer);timer=null;finishReply=null;skip.hidden=true;
- step=0;save();renderHistory();announcement.textContent="New consultation started.";
+ step=0;history=historyForStep(0);save();renderHistory();announcement.textContent="New consultation started.";
 });
 renderHistory();
 startUplink();
