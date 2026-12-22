@@ -104,6 +104,7 @@ footer{text-align:center;margin-top:14px;font-size:12px}
 <footer>WCM • OSI • Confidential transmission</footer>
 </main>
 <script>
+(()=>{
 const greeting="Investigator Speelman, this is the Chief. I've reviewed the Baloney file. Send me a message if you need assistance.";
 const exchanges=[
 ["Chief, I'd like to request a hint.","The tipster's leads describe objects somewhere in the basement. Consider what each one might be pointing to."],
@@ -115,10 +116,28 @@ const exchanges=[
 const key="world-cat-museum-chief-chat-v2",legacyKey="world-cat-museum-chief-chat-v1";
 const uplink=document.getElementById("uplink"),uplinkProgress=document.getElementById("uplinkProgress"),uplinkStatus=document.getElementById("uplinkStatus"),consultation=document.getElementById("consultation"),uplinkTitle=document.getElementById("uplinkTitle"),reader=document.getElementById("reader"),thumbReader=document.getElementById("thumbReader"),readerLabel=document.getElementById("readerLabel"),assistedReader=document.getElementById("assistedReader");
 const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SEARCH_MS=4000, SECURE_MS=4000;
 let phase="search",holdFrame=null,holdSource=null,holdStart=0,uplinkRun=0;
+// Keep each connection stage visible for its full duration, even when
+// reduced motion is enabled. Only the moving progress display changes.
+function timedStage(duration,run,onProgress,onComplete){
+ const start=performance.now();
+ function draw(){
+  if(run!==uplinkRun)return;
+  const percent=Math.min(100,Math.floor((performance.now()-start)/duration*100));
+  onProgress(percent);
+  if(percent<100)requestAnimationFrame(draw);
+ }
+ requestAnimationFrame(draw);
+ setTimeout(()=>{
+  if(run!==uplinkRun)return;
+  onProgress(100);onComplete();
+ },duration);
+}
 function closeUplink(){
  uplink.hidden=true;consultation.inert=false;
  consultation.focus({preventScroll:true});
+ if(step===0&&!introPlayed){introPlayed=true;typeInto(introBody,greeting)}
 }
 function showReader(){
  phase="verify";uplinkTitle.textContent="Identity Verification Required";
@@ -133,15 +152,12 @@ function secureConnection(){
  uplinkStatus.textContent="Identity confirmed. Establishing encrypted channel...";
  uplinkProgress.setAttribute("aria-label","Connection progress");uplinkProgress.value=0;
  uplink.focus({preventScroll:true});
- const start=performance.now(),duration=reducedMotion?650:4000,run=uplinkRun;
- function advance(now){
-  if(run!==uplinkRun)return;
-  const percent=Math.min(100,Math.floor((now-start)/duration*100));
-  uplinkProgress.value=reducedMotion?100:percent;
-  if(percent>=100){uplinkStatus.textContent="Secure channel established.";closeUplink()}
-  else requestAnimationFrame(advance);
- }
- requestAnimationFrame(advance);
+ timedStage(SECURE_MS,uplinkRun,percent=>{
+  uplinkProgress.value=reducedMotion?Math.floor(percent/25)*25:percent;
+  if(percent>=55)uplinkStatus.textContent="Verifying museum relay. Finalizing secure channel...";
+ },()=>{
+  uplinkStatus.textContent="Secure channel established.";closeUplink();
+ });
 }
 function cancelHold(){
  if(holdFrame!==null){cancelAnimationFrame(holdFrame);holdFrame=null}
@@ -191,20 +207,15 @@ function startUplink(){
  uplinkProgress.setAttribute("aria-label","Connection progress");
  uplink.hidden=false;consultation.inert=true;uplink.focus({preventScroll:true});
  uplinkProgress.value=0;
- const start=performance.now(),duration=reducedMotion?350:4000;
  let aligned=false;
- function search(now){
-  if(run!==uplinkRun)return;
-  const percent=Math.min(100,Math.floor((now-start)/duration*100));
-  uplinkProgress.value=reducedMotion?0:percent;
+ timedStage(SEARCH_MS,run,percent=>{
+  uplinkProgress.value=reducedMotion?Math.floor(percent/25)*25:percent;
   if(percent>=55&&!aligned){aligned=true;uplinkStatus.textContent="Satellite located. Aligning uplink..."}
-  if(percent>=100)showReader();else requestAnimationFrame(search);
- }
- requestAnimationFrame(search);
+ },showReader);
 }
 window.addEventListener("pageshow",e=>{if(e.persisted)startUplink()});
 const thread=document.getElementById("thread"),draft=document.getElementById("draft"),send=document.getElementById("send"),form=document.getElementById("composer"),skip=document.getElementById("skip"),reset=document.getElementById("reset"),announcement=document.getElementById("announcement"),statusLine=document.getElementById("status"),complete=document.getElementById("complete"),note=document.getElementById("storageNote");
-let step=0,timer=null,finishReply=null,canSave=true;
+let step=0,timer=null,finishReply=null,canSave=true,introBody=null,introPlayed=false;
 let history=[{speaker:"THE CHIEF",text:greeting}];
 function historyForStep(count){
  const result=[{speaker:"THE CHIEF",text:greeting}];
@@ -248,25 +259,40 @@ function updateComposer(){
 }
 function renderHistory(){
  thread.replaceChildren();
- for(const item of history)entry(item.speaker,item.text);
+ for(const [i,item] of history.entries()){
+  const body=entry(item.speaker,item.text);
+  if(i===0)introBody=body;
+ }
  updateComposer();note.hidden=canSave;
 }
 function stopTyping(){
- if(timer!==null){clearInterval(timer);timer=null}
+ if(timer!==null){clearTimeout(timer);timer=null}
  if(finishReply){const finish=finishReply;finishReply=null;finish()}
 }
-function typeReply(text){
- const body=entry("THE CHIEF","");
+function typeInto(body,text){
+ if(!body)return;
+ body.textContent="";
  const finish=()=>{
   body.textContent=text;thread.scrollTop=thread.scrollHeight;
   announcement.textContent="The Chief: "+text;skip.hidden=true;finishReply=null;updateComposer();
  };
  finishReply=finish;send.disabled=true;skip.hidden=false;
- if(matchMedia("(prefers-reduced-motion: reduce)").matches){stopTyping();return}
- let n=0;timer=setInterval(()=>{
-  body.textContent=text.slice(0,++n);thread.scrollTop=thread.scrollHeight;
-  if(n>=text.length)stopTyping();
- },18);
+ // Recursive timeouts keep each visible update paced on mobile browsers.
+ // Reduced-motion mode reveals short groups without continuous scrolling.
+ let n=0;
+ function tick(){
+  timer=null;
+  if(document.hidden){timer=setTimeout(tick,120);return}
+  n=Math.min(text.length,n+(reducedMotion?3:1));
+  body.textContent=text.slice(0,n);
+  if(!reducedMotion)thread.scrollTop=thread.scrollHeight;
+  if(n>=text.length){stopTyping();return}
+  timer=setTimeout(tick,reducedMotion?100:32);
+ }
+ timer=setTimeout(tick,reducedMotion?100:32);
+}
+function typeReply(text){
+ typeInto(entry("THE CHIEF",""),text);
 }
 form.addEventListener("submit",e=>{
  e.preventDefault();if(finishReply||step>=exchanges.length)return;
@@ -278,11 +304,13 @@ form.addEventListener("submit",e=>{
 skip.addEventListener("click",stopTyping);
 reset.addEventListener("click",()=>{
  if(!confirm("Start over and erase this consultation history on this browser?"))return;
- if(timer!==null)clearInterval(timer);timer=null;finishReply=null;skip.hidden=true;
+ if(timer!==null)clearTimeout(timer);timer=null;finishReply=null;skip.hidden=true;
  step=0;history=historyForStep(0);save();renderHistory();announcement.textContent="New consultation started.";
+ typeInto(introBody,greeting);
 });
 renderHistory();
 startUplink();
+})();
 </script>
 </body>
 </html>
